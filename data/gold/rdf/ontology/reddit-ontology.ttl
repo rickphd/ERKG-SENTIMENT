@@ -1,0 +1,215 @@
+@prefix : <http://example.org/reddit-ontology#> .
+@prefix rr: <http://example.org/reddit-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<http://example.org/reddit-ontology> rdf:type owl:Ontology ;
+    rdfs:label "Ontología de Reddit"@es ;
+    rdfs:comment "Ontología para modelar posts, subreddits, autores y dominios de Reddit"@es ;
+    owl:versionInfo "1.0" .
+
+#################################################################
+#    Classes
+#################################################################
+
+rr:Post rdf:type owl:Class ;
+    rdfs:label "Post"@es ;
+    rdfs:comment "Un post en Reddit"@es .
+
+rr:TextPost rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post de Texto"@es ;
+    rdfs:comment "Post que contiene principalmente texto"@es .
+
+rr:VideoPost rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post de Video"@es ;
+    rdfs:comment "Post que contiene video"@es .
+
+rr:GalleryPost rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post de Galería"@es ;
+    rdfs:comment "Post que contiene galería de imágenes"@es .
+
+rr:LinkPost rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post de Enlace"@es ;
+    rdfs:comment "Post que enlaza a contenido externo"@es .
+
+rr:Subreddit rdf:type owl:Class ;
+    rdfs:label "Subreddit"@es ;
+    rdfs:comment "Una comunidad en Reddit"@es .
+
+rr:Author rdf:type owl:Class ;
+    rdfs:label "Autor"@es ;
+    rdfs:comment "Autor de un post en Reddit"@es .
+
+rr:Domain rdf:type owl:Class ;
+    rdfs:label "Dominio"@es ;
+    rdfs:comment "Dominio web al que enlaza un post"@es .
+
+rr:Topic rdf:type owl:Class ;
+    rdfs:label "Tema"@es ;
+    rdfs:comment "Tema o categoría temática"@es .
+
+# Clases de Sentimiento
+rr:PostPositivo rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post Positivo"@es ;
+    rdfs:comment "Post con sentimiento positivo o emociones favorables"@es .
+
+rr:PostNegativo rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post Negativo"@es ;
+    rdfs:comment "Post con sentimiento negativo o emociones desfavorables"@es .
+
+rr:PostNeutral rdf:type owl:Class ;
+    rdfs:subClassOf rr:Post ;
+    rdfs:label "Post Neutral"@es ;
+    rdfs:comment "Post con sentimiento neutral o sin carga emocional clara"@es .
+
+# Clases de Intensidad Emocional
+rr:IntensidadEmocional rdf:type owl:Class ;
+    rdfs:label "Intensidad Emocional"@es ;
+    rdfs:comment "Nivel de intensidad de la emoción expresada"@es .
+
+rr:IntensidadBaja rdf:type owl:Class ;
+    rdfs:subClassOf rr:IntensidadEmocional ;
+    rdfs:label "Intensidad Baja"@es ;
+    rdfs:comment "Expresión emocional sutil o leve"@es .
+
+rr:IntensidadMedia rdf:type owl:Class ;
+    rdfs:subClassOf rr:IntensidadEmocional ;
+    rdfs:label "Intensidad Media"@es ;
+    rdfs:comment "Expresión emocional moderada"@es .
+
+rr:IntensidadAlta rdf:type owl:Class ;
+    rdfs:subClassOf rr:IntensidadEmocional ;
+    rdfs:label "Intensidad Alta"@es ;
+    rdfs:comment "Expresión emocional fuerte o intensa"@es .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+rr:hasSubreddit rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Subreddit ;
+    rdfs:label "tiene subreddit"@es ;
+    rdfs:comment "Relaciona un post con su subreddit"@es .
+
+rr:hasAuthor rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Author ;
+    rdfs:label "tiene autor"@es ;
+    rdfs:comment "Relaciona un post con su autor"@es .
+
+rr:linksToDomain rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Domain ;
+    rdfs:label "enlaza a dominio"@es ;
+    rdfs:comment "Relaciona un post con el dominio al que enlaza"@es .
+
+rr:hasTopic rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Topic ;
+    rdfs:label "tiene tema"@es ;
+    rdfs:comment "Relaciona un post con su tema"@es .
+
+rr:hasPostType rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range owl:Class ;
+    rdfs:label "tiene tipo de post"@es ;
+    rdfs:comment "Relaciona un post con su tipo específico"@es .
+
+# Propiedades de Sentimiento
+rr:tienePolaridadSentimiento rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range [ owl:oneOf ( rr:PostPositivo rr:PostNegativo rr:PostNeutral ) ] ;
+    rdfs:label "tiene polaridad de sentimiento"@es ;
+    rdfs:comment "Relaciona un post con su polaridad de sentimiento"@es .
+
+rr:tieneIntensidadEmocional rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:IntensidadEmocional ;
+    rdfs:label "tiene intensidad emocional"@es ;
+    rdfs:comment "Relaciona un post con su intensidad emocional"@es .
+
+# Relaciones Contextuales de Sentimiento
+rr:comparteSentimientoCon rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Post ;
+    rdfs:label "comparte sentimiento con"@es ;
+    rdfs:comment "Relaciona posts que expresan sentimientos similares"@es ;
+    rdf:type owl:SymmetricProperty .
+
+rr:contradiceElSentimientoDe rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range rr:Post ;
+    rdfs:label "contradice el sentimiento de"@es ;
+    rdfs:comment "Relaciona posts con sentimientos opuestos"@es ;
+    rdf:type owl:SymmetricProperty .
+
+rr:influyeEnElSentimientoDe rdf:type owl:ObjectProperty ;
+    rdfs:domain rr:Author ;
+    rdfs:range rr:Author ;
+    rdfs:label "influye en el sentimiento de"@es ;
+    rdfs:comment "Indica cuando un autor influye en el sentimiento de otro"@es .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+rr:redditId rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:string ;
+    rdfs:label "ID de Reddit"@es ;
+    rdfs:comment "Identificador único del post en Reddit"@es .
+
+rr:score rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:integer ;
+    rdfs:label "puntuación"@es ;
+    rdfs:comment "Puntuación del post"@es .
+
+# Propiedades de Datos para Sentimiento
+rr:valorSentimiento rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "valor de sentimiento"@es ;
+    rdfs:comment "Valor numérico del sentimiento (-1.0 a 1.0)"@es .
+
+rr:confianzaSentimiento rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "confianza de sentimiento"@es ;
+    rdfs:comment "Nivel de confianza en la clasificación de sentimiento (0.0 a 1.0)"@es .
+
+rr:complejidadLinguistica rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "complejidad lingüística"@es ;
+    rdfs:comment "Métrica de complejidad del lenguaje utilizado"@es .
+
+rr:nivelEngagement rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Post ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "nivel de engagement"@es ;
+    rdfs:comment "Nivel de interacción que genera el post"@es .
+
+rr:historalSentimientoAutor rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Author ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "historial de sentimiento del autor"@es ;
+    rdfs:comment "Promedio histórico del sentimiento expresado por el autor"@es .
+
+rr:tendenciaSentimientoSubreddit rdf:type owl:DatatypeProperty ;
+    rdfs:domain rr:Subreddit ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "tendencia de sentimiento del subreddit"@es ;
+    rdfs:comment "Tendencia promedio del sentimiento en el subreddit"@es .

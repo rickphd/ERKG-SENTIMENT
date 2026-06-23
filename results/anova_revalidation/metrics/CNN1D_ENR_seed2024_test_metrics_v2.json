@@ -1,0 +1,110 @@
+{
+  "model": "CNN1D",
+  "condition": "ENR",
+  "seed": 2024,
+  "pipeline_version": "canonical_anova_train_only_revalidation",
+  "created_at": "2026-06-22T09:05:45.997084",
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.6037151702786377,
+  "macro_f1": 0.5004875359351002,
+  "weighted_f1": 0.570369538227485,
+  "confusion_matrix": [
+    [
+      10,
+      17,
+      21
+    ],
+    [
+      6,
+      48,
+      65
+    ],
+    [
+      3,
+      16,
+      137
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.5263157894736842,
+      "recall": 0.20833333333333334,
+      "f1-score": 0.29850746268656714,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.5925925925925926,
+      "recall": 0.40336134453781514,
+      "f1-score": 0.48,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6143497757847534,
+      "recall": 0.8782051282051282,
+      "f1-score": 0.7229551451187335,
+      "support": 156.0
+    },
+    "accuracy": 0.6037151702786377,
+    "macro avg": {
+      "precision": 0.5777527192836767,
+      "recall": 0.49663326869209223,
+      "f1-score": 0.5004875359351002,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.5932515214726838,
+      "recall": 0.6037151702786377,
+      "f1-score": 0.570369538227485,
+      "support": 323.0
+    }
+  },
+  "environment": {
+    "python": "3.12.12",
+    "sklearn": "1.7.2",
+    "xgboost": "2.1.2",
+    "torch": "2.5.1+cu121"
+  },
+  "hyperparameters": {
+    "embedding_dim": 300,
+    "num_filters": 128,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.5,
+    "batch_size": 32,
+    "lr": 0.001,
+    "max_epochs": 20,
+    "early_stopping_patience": 5,
+    "max_len": 279,
+    "vocab_size": 5602,
+    "vocab_fit": "train_only",
+    "best_epoch": 8,
+    "best_val_f1": 0.5595
+  },
+  "ont_features": [
+    "ont_total_negativo_mentions",
+    "ont_InteligenciaArtificial_Negativo",
+    "ont_domain_density",
+    "ont_Robot_Negativo",
+    "ont_total_positivo_mentions",
+    "ont_Etica_Negativo",
+    "ont_Innovacion_Positivo",
+    "ont_InteligenciaArtificial_Neutro",
+    "ont_InteligenciaArtificial_Positivo"
+  ],
+  "ont_list": "anova_p005_train_only"
+}

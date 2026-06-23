@@ -1,0 +1,71 @@
+@prefix : <https://wfr.ai/onto/reddit#> .
+@prefix rr: <https://wfr.ai/onto/reddit#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+<https://wfr.ai/onto/reddit> rdf:type skos:ConceptScheme ;
+    rdfs:label "Esquema de Temas de Reddit"@es ;
+    rdfs:comment "Clasificación temática de subreddits de Reddit"@es .
+
+rr:Technology rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Tecnología"@es ;
+    skos:altLabel "Technology"@en ;
+    skos:definition "Temas relacionados con tecnología, programación y ciencias de la computación"@es .
+
+rr:Politics rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Política"@es ;
+    skos:altLabel "Politics"@en ;
+    skos:definition "Temas políticos y gubernamentales"@es .
+
+rr:WorldNews rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Noticias Mundiales"@es ;
+    skos:altLabel "WorldNews"@en ;
+    skos:definition "Noticias y eventos de alcance mundial"@es .
+
+rr:Science rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Ciencia"@es ;
+    skos:altLabel "Science"@en ;
+    skos:definition "Temas relacionados con ciencia y investigación"@es .
+
+rr:Health rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Salud"@es ;
+    skos:altLabel "Health"@en ;
+    skos:definition "Temas relacionados con salud y medicina"@es .
+
+rr:Economics rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Economía"@es ;
+    skos:altLabel "Economics"@en ;
+    skos:definition "Temas económicos y de negocios"@es .
+
+rr:Business rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Negocios"@es ;
+    skos:altLabel "Business"@en ;
+    skos:definition "Temas relacionados con negocios y empresas"@es .
+
+rr:TechNews rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Noticias Tecnológicas"@es ;
+    skos:altLabel "TechNews"@en ;
+    skos:definition "Noticias específicas del sector tecnológico"@es .
+
+rr:MachineLearning rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Aprendizaje Automático"@es ;
+    skos:altLabel "MachineLearning"@en ;
+    skos:broader rr:Technology ;
+    skos:definition "Temas relacionados con aprendizaje automático y ML"@es .
+
+rr:ArtificialIntelligence rdf:type skos:Concept ;
+    skos:inScheme <https://wfr.ai/onto/reddit> ;
+    skos:prefLabel "Inteligencia Artificial"@es ;
+    skos:altLabel "ArtificialIntelligence"@en ;
+    skos:broader rr:Technology ;
+    skos:definition "Temas relacionados con inteligencia artificial y AI"@es .

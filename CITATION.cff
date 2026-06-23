@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated paper and this software/data artifact."
+title: "ERKG-SENTIMENT: Ontology-Enhanced Medallion Architecture for Multilingual Sentiment Analysis on Reddit"
+authors:
+  - family-names: "Rosero-Polo"
+    given-names: "Felipe"
+    email: "froserop@alumni.usfq.edu.ec"
+    affiliation: "Universidad San Francisco de Quito"
+  - family-names: "Flores-Moyano"
+    given-names: "Ricardo"
+    email: "rflores@usfq.edu.ec"
+    affiliation: "Universidad San Francisco de Quito"
+  - family-names: "Baldeon-Calisto"
+    given-names: "Maria"
+    email: "baldeom@wfu.edu"
+    affiliation: "Wake Forest University"
+version: "1.0.0"
+date-released: "2026-06-23"
+type: "software"
+url: "https://github.com/rickphd/ERKG-SENTIMENT"
+repository-code: "https://github.com/rickphd/ERKG-SENTIMENT"
+keywords:
+  - sentiment analysis
+  - ontology enrichment
+  - knowledge graph
+  - SHACL
+  - Medallion architecture
+  - multilingual NLP
+  - Reddit
+  - machine learning
+  - Mistral-7B
+abstract: >
+  Research repository containing the source code, Gold benchmark data,
+  ontology resources, split definitions, predictions, metrics, figures, and prompt
+  specifications for an ontology-driven multilingual
+  sentiment-analysis pipeline evaluated across classical machine learning,
+  CNN1D, and Mistral-7B.

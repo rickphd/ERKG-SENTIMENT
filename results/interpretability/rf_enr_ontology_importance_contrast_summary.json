@@ -1,0 +1,14 @@
+{
+  "model": "RF_ENR",
+  "seed": 42,
+  "baseline_macro_f1": 0.5110452337682201,
+  "baseline_accuracy": 0.5851393188854489,
+  "n_test": 323,
+  "n_ontology_features": 9,
+  "total_ontology_internal_importance": 0.07490458895367566,
+  "top4_cumulative_share_of_ontology_importance": 0.8697636384254928,
+  "permutation_repeats": 100,
+  "outputs": {
+    "csv": "results/interpretability/rf_enr_ontology_importance_contrast.csv"
+  }
+}

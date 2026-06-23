@@ -1,0 +1,93 @@
+{
+  "model": "XGB",
+  "condition": "BSL",
+  "seed": 123,
+  "pipeline_version": "canonical_anova_train_only_revalidation",
+  "created_at": "2026-06-22T08:37:05.370288",
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.6377708978328174,
+  "macro_f1": 0.5539038285792063,
+  "weighted_f1": 0.6207048955706587,
+  "confusion_matrix": [
+    [
+      14,
+      19,
+      15
+    ],
+    [
+      12,
+      60,
+      47
+    ],
+    [
+      5,
+      19,
+      132
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.45161290322580644,
+      "recall": 0.2916666666666667,
+      "f1-score": 0.35443037974683544,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.6122448979591837,
+      "recall": 0.5042016806722689,
+      "f1-score": 0.5529953917050692,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6804123711340206,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.7542857142857143,
+      "support": 156.0
+    },
+    "accuracy": 0.6377708978328174,
+    "macro avg": {
+      "precision": 0.5814233907730036,
+      "recall": 0.5473407311642605,
+      "f1-score": 0.5539038285792063,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.621296879594083,
+      "recall": 0.6377708978328174,
+      "f1-score": 0.6207048955706587,
+      "support": 323.0
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "sklearn": "1.4.2",
+    "xgboost": "2.0.3",
+    "torch": "2.12.1"
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tfidf_max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ]
+  },
+  "n_features": 10000,
+  "class_weighting": "balanced_sample_weight"
+}

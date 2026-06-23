@@ -1,0 +1,98 @@
+{
+  "model": "CNN1D",
+  "condition": "BSL",
+  "seed": 42,
+  "pipeline_version": "canonical_anova_train_only_revalidation",
+  "created_at": "2026-06-22T09:05:35.938695",
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.6253869969040248,
+  "macro_f1": 0.53113633959199,
+  "weighted_f1": 0.5972770466519041,
+  "confusion_matrix": [
+    [
+      12,
+      16,
+      20
+    ],
+    [
+      7,
+      52,
+      60
+    ],
+    [
+      4,
+      14,
+      138
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.5217391304347826,
+      "recall": 0.25,
+      "f1-score": 0.3380281690140845,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.6341463414634146,
+      "recall": 0.4369747899159664,
+      "f1-score": 0.5174129353233831,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6330275229357798,
+      "recall": 0.8846153846153846,
+      "f1-score": 0.7379679144385026,
+      "support": 156.0
+    },
+    "accuracy": 0.6253869969040248,
+    "macro avg": {
+      "precision": 0.5963043316113257,
+      "recall": 0.5238633915104504,
+      "f1-score": 0.53113633959199,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.6169015061083516,
+      "recall": 0.6253869969040248,
+      "f1-score": 0.5972770466519041,
+      "support": 323.0
+    }
+  },
+  "environment": {
+    "python": "3.12.12",
+    "sklearn": "1.7.2",
+    "xgboost": "2.1.2",
+    "torch": "2.5.1+cu121"
+  },
+  "hyperparameters": {
+    "embedding_dim": 300,
+    "num_filters": 128,
+    "kernel_sizes": [
+      3,
+      4,
+      5
+    ],
+    "dropout": 0.5,
+    "batch_size": 32,
+    "lr": 0.001,
+    "max_epochs": 20,
+    "early_stopping_patience": 5,
+    "max_len": 279,
+    "vocab_size": 5602,
+    "vocab_fit": "train_only",
+    "best_epoch": 5,
+    "best_val_f1": 0.5402
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "model": "RF",
+  "condition": "ENR",
+  "seed": 123,
+  "pipeline_version": "canonical_anova_train_only_revalidation",
+  "created_at": "2026-06-22T08:37:01.037547",
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.6191950464396285,
+  "macro_f1": 0.5517328705534946,
+  "weighted_f1": 0.6070292052196247,
+  "confusion_matrix": [
+    [
+      13,
+      20,
+      15
+    ],
+    [
+      3,
+      71,
+      45
+    ],
+    [
+      5,
+      35,
+      116
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.6190476190476191,
+      "recall": 0.2708333333333333,
+      "f1-score": 0.37681159420289856,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.5634920634920635,
+      "recall": 0.5966386554621849,
+      "f1-score": 0.5795918367346938,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6590909090909091,
+      "recall": 0.7435897435897436,
+      "f1-score": 0.6987951807228916,
+      "support": 156.0
+    },
+    "accuracy": 0.6191950464396285,
+    "macro avg": {
+      "precision": 0.6138768638768638,
+      "recall": 0.5370205774617539,
+      "f1-score": 0.5517328705534946,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.6179195761239105,
+      "recall": 0.6191950464396285,
+      "f1-score": 0.6070292052196247,
+      "support": 323.0
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "sklearn": "1.4.2",
+    "xgboost": "2.0.3",
+    "torch": "2.12.1"
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "tfidf_max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ]
+  },
+  "ont_features": [
+    "ont_total_negativo_mentions",
+    "ont_InteligenciaArtificial_Negativo",
+    "ont_domain_density",
+    "ont_Robot_Negativo",
+    "ont_total_positivo_mentions",
+    "ont_Etica_Negativo",
+    "ont_Innovacion_Positivo",
+    "ont_InteligenciaArtificial_Neutro",
+    "ont_InteligenciaArtificial_Positivo"
+  ],
+  "ont_list": "anova_p005_train_only",
+  "n_features": 10009
+}

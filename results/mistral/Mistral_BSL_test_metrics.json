@@ -1,0 +1,86 @@
+{
+  "model": "Mistral",
+  "condition": "BSL",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.5479876160990712,
+  "macro_f1": 0.4893093709475962,
+  "weighted_f1": 0.5427712299746028,
+  "confusion_matrix": [
+    [
+      12,
+      25,
+      11
+    ],
+    [
+      6,
+      76,
+      37
+    ],
+    [
+      12,
+      55,
+      89
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.4,
+      "recall": 0.25,
+      "f1-score": 0.3076923076923077,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.48717948717948717,
+      "recall": 0.6386554621848739,
+      "f1-score": 0.5527272727272727,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6496350364963503,
+      "recall": 0.5705128205128205,
+      "f1-score": 0.6075085324232082,
+      "support": 156.0
+    },
+    "accuracy": 0.5479876160990712,
+    "macro avg": {
+      "precision": 0.5122715078919459,
+      "recall": 0.48638942756589815,
+      "f1-score": 0.4893093709475962,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.5526855252872743,
+      "recall": 0.5479876160990712,
+      "f1-score": 0.5427712299746028,
+      "support": 323.0
+    }
+  },
+  "seed": 42,
+  "base_model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "method": "QLoRA 4-bit (nf4, double quant, bf16) + LoRA r=16 alpha=32",
+  "split_source": "data/gold/GEN_split_gld_reddit_ids_v02.json",
+  "split_md5": "6a260205a406b81d2c797d8c39632208",
+  "dataset": "data/gold/gold_enriched_ontology.parquet",
+  "prompt_features_enr": null,
+  "pipeline": "scripts/train_mistral_canonical_v2.py (canonical_v2)",
+  "created_at": "2026-06-11T23:02:38.265273",
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.11.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA A100 80GB PCIe"
+  }
+}

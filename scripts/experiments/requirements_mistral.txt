@@ -1,0 +1,13 @@
+# Ambiente para re-ejecutar Mistral-7B (QLoRA 4-bit) — GPU CUDA >=24GB VRAM
+# Versiones minimas del proyecto; el script registra las versiones exactas usadas en el JSON de metricas.
+torch>=2.2.0          # con CUDA 12.x
+transformers>=4.40.0
+peft>=0.10.0
+bitsandbytes>=0.43.0
+accelerate>=0.28.0
+datasets>=2.14.0
+scikit-learn>=1.4.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+scipy>=1.10.0
+tqdm

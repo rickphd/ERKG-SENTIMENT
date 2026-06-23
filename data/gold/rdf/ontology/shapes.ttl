@@ -1,0 +1,62 @@
+@prefix : <https://wfr.ai/onto/reddit-shapes#> .
+@prefix rs: <https://wfr.ai/onto/reddit-shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rr: <https://wfr.ai/onto/reddit#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+rs:PostShape rdf:type sh:NodeShape ;
+    sh:targetClass rr:Post ;
+    rdfs:label "Forma de Post"@es ;
+    rdfs:comment "Validaciones para instancias de Post"@es ;
+    sh:property [
+        sh:path rr:redditId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo post debe tener exactamente un redditId"@es ;
+    ] ;
+    sh:property [
+        sh:path rr:hasSubreddit ;
+        sh:class rr:Subreddit ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo post debe pertenecer a exactamente un subreddit"@es ;
+    ] ;
+    sh:property [
+        sh:path rr:hasAuthor ;
+        sh:class rr:Author ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Todo post debe tener exactamente un autor"@es ;
+    ] ;
+    sh:property [
+        sh:path rr:score ;
+        sh:datatype xsd:integer ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:message "El score debe ser un entero"@es ;
+    ] .
+
+rs:SubredditShape rdf:type sh:NodeShape ;
+    sh:targetClass rr:Subreddit ;
+    rdfs:label "Forma de Subreddit"@es ;
+    rdfs:comment "Validaciones para instancias de Subreddit"@es ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue rr:Subreddit ;
+        sh:minCount 1 ;
+        sh:message "Todo subreddit debe ser de tipo rr:Subreddit"@es ;
+    ] .
+
+rs:AuthorShape rdf:type sh:NodeShape ;
+    sh:targetClass rr:Author ;
+    rdfs:label "Forma de Autor"@es ;
+    rdfs:comment "Validaciones para instancias de Author"@es ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue rr:Author ;
+        sh:minCount 1 ;
+        sh:message "Todo autor debe ser de tipo rr:Author"@es ;
+    ] .

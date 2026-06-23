@@ -1,0 +1,91 @@
+{
+  "model": "RF",
+  "condition": "BSL",
+  "seed": 42,
+  "pipeline_version": "canonical_anova_train_only_revalidation",
+  "created_at": "2026-06-22T08:36:51.249087",
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.6439628482972136,
+  "macro_f1": 0.5864977881106914,
+  "weighted_f1": 0.6359109284056852,
+  "confusion_matrix": [
+    [
+      16,
+      19,
+      13
+    ],
+    [
+      6,
+      75,
+      38
+    ],
+    [
+      4,
+      35,
+      117
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.6153846153846154,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.43243243243243246,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.5813953488372093,
+      "recall": 0.6302521008403361,
+      "f1-score": 0.6048387096774194,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6964285714285714,
+      "recall": 0.75,
+      "f1-score": 0.7222222222222222,
+      "support": 156.0
+    },
+    "accuracy": 0.6439628482972136,
+    "macro avg": {
+      "precision": 0.6310695118834654,
+      "recall": 0.5711951447245565,
+      "f1-score": 0.5864977881106914,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.6420042266035498,
+      "recall": 0.6439628482972136,
+      "f1-score": 0.6359109284056852,
+      "support": 323.0
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "sklearn": "1.4.2",
+    "xgboost": "2.0.3",
+    "torch": "2.12.1"
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 20,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "tfidf_max_features": 10000,
+    "ngram_range": [
+      1,
+      2
+    ]
+  },
+  "n_features": 10000
+}

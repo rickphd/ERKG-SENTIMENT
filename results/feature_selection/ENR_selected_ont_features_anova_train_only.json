@@ -1,0 +1,217 @@
+{
+  "version": "anova_train_only_v01",
+  "created_at": "2026-06-22T08:35:20.082528",
+  "method": "ANOVA F-test (sklearn.feature_selection.f_classif), train-only",
+  "alpha": 0.05,
+  "selection_rule": "retain every ontology variable with p_value < alpha",
+  "train_size": 968,
+  "split_source": "GEN_split_gld_reddit_ids_v02.json",
+  "dataset": "gold_enriched_ontology.parquet",
+  "n_candidates": 37,
+  "n_selected": 9,
+  "selected_features_train_only": [
+    "ont_total_negativo_mentions",
+    "ont_InteligenciaArtificial_Negativo",
+    "ont_domain_density",
+    "ont_Robot_Negativo",
+    "ont_total_positivo_mentions",
+    "ont_Etica_Negativo",
+    "ont_Innovacion_Positivo",
+    "ont_InteligenciaArtificial_Neutro",
+    "ont_InteligenciaArtificial_Positivo"
+  ],
+  "ranking": [
+    {
+      "feature": "ont_total_negativo_mentions",
+      "f_stat": 40.05124959519874,
+      "p_value": 1.9510394739722976e-17
+    },
+    {
+      "feature": "ont_InteligenciaArtificial_Negativo",
+      "f_stat": 36.5440756132437,
+      "p_value": 5.028179513495878e-16
+    },
+    {
+      "feature": "ont_domain_density",
+      "f_stat": 23.532652120716588,
+      "p_value": 1.0502913592765479e-10
+    },
+    {
+      "feature": "ont_Robot_Negativo",
+      "f_stat": 10.343992071088854,
+      "p_value": 3.59036070904283e-05
+    },
+    {
+      "feature": "ont_total_positivo_mentions",
+      "f_stat": 8.139968917578797,
+      "p_value": 0.0003121367255686838
+    },
+    {
+      "feature": "ont_Etica_Negativo",
+      "f_stat": 5.2563861758076635,
+      "p_value": 0.005364453725863765
+    },
+    {
+      "feature": "ont_Innovacion_Positivo",
+      "f_stat": 4.368418795118304,
+      "p_value": 0.012922799369486667
+    },
+    {
+      "feature": "ont_InteligenciaArtificial_Neutro",
+      "f_stat": 4.090065946352957,
+      "p_value": 0.01702916330820466
+    },
+    {
+      "feature": "ont_InteligenciaArtificial_Positivo",
+      "f_stat": 4.0764808106541635,
+      "p_value": 0.017260117546446525
+    },
+    {
+      "feature": "ont_Tecnologia_Negativo",
+      "f_stat": 2.6112370034657424,
+      "p_value": 0.07396254003946916
+    },
+    {
+      "feature": "ont_Tecnologia_Neutro",
+      "f_stat": 2.560433317594698,
+      "p_value": 0.07779612457681141
+    },
+    {
+      "feature": "ont_Innovacion_Neutro",
+      "f_stat": 2.3649945664590355,
+      "p_value": 0.0944941477077385
+    },
+    {
+      "feature": "ont_Futuro_Negativo",
+      "f_stat": 2.1223820407225493,
+      "p_value": 0.12030467412930126
+    },
+    {
+      "feature": "ont_Etica_Positivo",
+      "f_stat": 1.8234168039946972,
+      "p_value": 0.16202898812784944
+    },
+    {
+      "feature": "ont_Futuro_Neutro",
+      "f_stat": 1.7700325511573427,
+      "p_value": 0.17087998318701264
+    },
+    {
+      "feature": "ont_Tecnologia_Positivo",
+      "f_stat": 1.4532288177451205,
+      "p_value": 0.2343253530591667
+    },
+    {
+      "feature": "ont_Robot_Neutro",
+      "f_stat": 1.2960788864754909,
+      "p_value": 0.2740783537462326
+    },
+    {
+      "feature": "ont_Automatizacion_Negativo",
+      "f_stat": 0.9647664288356529,
+      "p_value": 0.3814394411207023
+    },
+    {
+      "feature": "ont_domain_score",
+      "f_stat": 0.7998535189754064,
+      "p_value": 0.4496924918918193
+    },
+    {
+      "feature": "ont_Automatizacion_Neutro",
+      "f_stat": 0.792873261871629,
+      "p_value": 0.4528372335304153
+    },
+    {
+      "feature": "ont_Futuro_Positivo",
+      "f_stat": 0.7904814738143278,
+      "p_value": 0.45391984206258806
+    },
+    {
+      "feature": "ont_has_ontology_elements",
+      "f_stat": 0.6764040845570438,
+      "p_value": 0.5086829163736822
+    },
+    {
+      "feature": "ont_Datos_Neutro",
+      "f_stat": 0.6655722067587801,
+      "p_value": 0.5142151222789269
+    },
+    {
+      "feature": "ont_Robot_Positivo",
+      "f_stat": 0.6346984951703942,
+      "p_value": 0.5303164326483019
+    },
+    {
+      "feature": "ont_AprendizajeAutomatico_Positivo",
+      "f_stat": 0.5078158698390242,
+      "p_value": 0.6019693026893068
+    },
+    {
+      "feature": "ont_count_domain_concepts",
+      "f_stat": 0.42638380805359966,
+      "p_value": 0.6529886560411454
+    },
+    {
+      "feature": "ont_AprendizajeAutomatico_Neutro",
+      "f_stat": 0.3717709270353197,
+      "p_value": 0.6896108858492535
+    },
+    {
+      "feature": "ont_Datos_Positivo",
+      "f_stat": 0.30332991047247754,
+      "p_value": 0.7384258381972773
+    },
+    {
+      "feature": "ont_AprendizajeAutomatico_Negativo",
+      "f_stat": 0.2329534601049403,
+      "p_value": 0.7922349773167606
+    },
+    {
+      "feature": "ont_Algoritmo_Negativo",
+      "f_stat": 0.2329534601049403,
+      "p_value": 0.7922349773167606
+    },
+    {
+      "feature": "ont_Datos_Negativo",
+      "f_stat": 0.2276580585103884,
+      "p_value": 0.7964392948390567
+    },
+    {
+      "feature": "ont_Algoritmo_Neutro",
+      "f_stat": 0.08644533831810933,
+      "p_value": 0.9171927840363199
+    },
+    {
+      "feature": "ont_total_neutro_mentions",
+      "f_stat": 0.05127138153527676,
+      "p_value": 0.9500234052077526
+    },
+    {
+      "feature": "ont_Etica_Neutro",
+      "f_stat": 0.032907043285972506,
+      "p_value": 0.9676295887488935
+    },
+    {
+      "feature": "ont_Algoritmo_Positivo",
+      "f_stat": null,
+      "p_value": null
+    },
+    {
+      "feature": "ont_Automatizacion_Positivo",
+      "f_stat": null,
+      "p_value": null
+    },
+    {
+      "feature": "ont_Innovacion_Negativo",
+      "f_stat": null,
+      "p_value": null
+    }
+  ],
+  "environment": {
+    "python_packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit_learn": "1.4.2"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleml:RuleML xmlns:ruleml="http://www.ruleml.org/spec"
+               xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+               xmlns:swrlb="http://www.w3.org/2003/11/swrlb#"
+               xmlns:rr="https://wfr.ai/onto/reddit#">
+    
+    <!-- Regla para inferir tipo TextPost -->
+    <ruleml:Rule>
+        <ruleml:head>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#TextPost"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+        </ruleml:head>
+        <ruleml:body>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#Post"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+            <swrl:datavaluedPropertyAtom>
+                <swrl:propertyPredicate rdf:resource="https://wfr.ai/onto/reddit#isText"/>
+                <swrl:argument1 rdf:resource="?post"/>
+                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:datavaluedPropertyAtom>
+        </ruleml:body>
+    </ruleml:Rule>
+    
+    <!-- Regla para inferir tipo VideoPost -->
+    <ruleml:Rule>
+        <ruleml:head>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#VideoPost"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+        </ruleml:head>
+        <ruleml:body>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#Post"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+            <swrl:datavaluedPropertyAtom>
+                <swrl:propertyPredicate rdf:resource="https://wfr.ai/onto/reddit#isVideo"/>
+                <swrl:argument1 rdf:resource="?post"/>
+                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:datavaluedPropertyAtom>
+        </ruleml:body>
+    </ruleml:Rule>
+    
+    <!-- Regla para inferir tipo GalleryPost -->
+    <ruleml:Rule>
+        <ruleml:head>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#GalleryPost"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+        </ruleml:head>
+        <ruleml:body>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#Post"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+            <swrl:datavaluedPropertyAtom>
+                <swrl:propertyPredicate rdf:resource="https://wfr.ai/onto/reddit#isGallery"/>
+                <swrl:argument1 rdf:resource="?post"/>
+                <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+            </swrl:datavaluedPropertyAtom>
+        </ruleml:body>
+    </ruleml:Rule>
+    
+    <!-- Regla para inferir tipo LinkPost (PLACEHOLDER - materializado en Python) -->
+    <!-- Esta regla está desactivada porque el tipo LinkPost se infiere en el generador RDF Python -->
+    <!-- Si fuera necesario activarla, usar: isLink=true o hasUrl != null -->
+    <!--
+    <ruleml:Rule>
+        <ruleml:head>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#LinkPost"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+        </ruleml:head>
+        <ruleml:body>
+            <swrl:classAtom>
+                <swrl:classPredicate rdf:resource="https://wfr.ai/onto/reddit#Post"/>
+                <swrl:argument1 rdf:resource="?post"/>
+            </swrl:classAtom>
+            <swrl:objectPropertyAtom>
+                <swrl:propertyPredicate rdf:resource="https://wfr.ai/onto/reddit#linksToDomain"/>
+                <swrl:argument1 rdf:resource="?post"/>
+                <swrl:argument2 rdf:resource="?domain"/>
+            </swrl:objectPropertyAtom>
+        </ruleml:body>
+    </ruleml:Rule>
+    -->
+    
+</ruleml:RuleML>

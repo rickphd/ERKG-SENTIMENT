@@ -1,0 +1,98 @@
+{
+  "model": "Mistral",
+  "condition": "ENR_SELECTIVE_CANONICAL_SIGNALS",
+  "test_size": 323,
+  "class_order": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "support": [
+    48,
+    119,
+    156
+  ],
+  "accuracy": 0.5263157894736842,
+  "macro_f1": 0.48907355919404116,
+  "weighted_f1": 0.5130372789084415,
+  "confusion_matrix": [
+    [
+      14,
+      26,
+      8
+    ],
+    [
+      4,
+      93,
+      22
+    ],
+    [
+      6,
+      87,
+      63
+    ]
+  ],
+  "classification_report": {
+    "Negative": {
+      "precision": 0.5833333333333334,
+      "recall": 0.2916666666666667,
+      "f1-score": 0.3888888888888889,
+      "support": 48.0
+    },
+    "Neutral": {
+      "precision": 0.45145631067961167,
+      "recall": 0.7815126050420168,
+      "f1-score": 0.5723076923076923,
+      "support": 119.0
+    },
+    "Positive": {
+      "precision": 0.6774193548387096,
+      "recall": 0.40384615384615385,
+      "f1-score": 0.5060240963855421,
+      "support": 156.0
+    },
+    "accuracy": 0.5263157894736842,
+    "macro avg": {
+      "precision": 0.5707363329505516,
+      "recall": 0.49234180851827913,
+      "f1-score": 0.48907355919404116,
+      "support": 323.0
+    },
+    "weighted avg": {
+      "precision": 0.5801879886244968,
+      "recall": 0.5263157894736842,
+      "f1-score": 0.5130372789084415,
+      "support": 323.0
+    }
+  },
+  "seed": 42,
+  "base_model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "method": "QLoRA 4-bit (nf4, double quant, bf16) + LoRA r=16 alpha=32",
+  "split_source": "data/gold/GEN_split_gld_reddit_ids_v02.json",
+  "split_md5": "6a260205a406b81d2c797d8c39632208",
+  "dataset": "data/gold/gold_enriched_ontology.parquet",
+  "prompt_features_enr": [
+    "ont_InteligenciaArtificial_Positivo",
+    "ont_InteligenciaArtificial_Negativo",
+    "ont_AprendizajeAutomatico_Positivo",
+    "ont_Tecnologia_Positivo",
+    "ont_Futuro_Positivo",
+    "ont_Datos_Positivo"
+  ],
+  "prompt_design": "selective natural-language ontology cues using the exact six canonical ENR signals (5 positive, 1 negative); baseline prompt when all six cues are zero",
+  "has_nonzero_enr_features_counts": {
+    "False": 303,
+    "True": 20
+  },
+  "pipeline": "scripts/train_mistral_canonical_v2_enr_selective_canonical_signals.py (canonical protocol; canonical signal subset; semantic cues and BSL fallback)",
+  "created_at": "2026-06-18T15:27:26.592181",
+  "environment": {
+    "python": "3.12.12",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.11.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "cuda": "12.1",
+    "gpu": "NVIDIA A100 80GB PCIe"
+  }
+}
